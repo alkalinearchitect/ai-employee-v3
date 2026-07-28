@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Owl — You hire. We build the worker. $5K/mo.</title>
+<meta name="description" content="You hire Owl. We build an AI worker for your business, plug it into your Slack, and run it. $5,000/month. You watch from your phone." />
+<meta name="theme-color" content="#1a1814" />
+<meta property="og:title" content="Owl — You hire. We build the worker." />
+<meta property="og:description" content="An AI employee for your business. $5,000/month. Built, onboarded, run. You watch from your phone." />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://alkalinearchitect.github.io/ai-employee-v3/" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --paper:#f2ede4;
+    --paper-2:#e8e2d5;
+    --ink:#1a1814;
+    --ink-soft:#5a544a;
+    --ink-dim:#8a8275;
+    --rust:#b8431f;
+    --rust-dim:#b8431f15;
+    --line:#d4ccba;
+    --line-soft:#e0d9c8;
+    --font-serif:"Fraunces",Georgia,serif;
+    --font-mono:"JetBrains Mono",monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-serif);line-height:1.6;overflow-x:hidden}
+  
+  /* === NAV === */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:var(--paper);border-bottom:1px solid var(--line);
+  }
+  .nav-in{max-width:900px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:var(--font-serif);font-weight:800;font-size:22px;letter-spacing:-.03em}
+  .logo b{color:var(--rust)}
+  .nav-meta{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);letter-spacing:.02em}
+  .nav-cta{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--rust);padding-bottom:2px;transition:color .2s}
+  .nav-cta:hover{color:var(--rust)}
+  
+  /* === HERO === */
+  .hero{padding:80px 24px 60px;max-width:900px;margin:0 auto}
+  .hero .label{font-family:var(--font-mono);font-size:13px;color:var(--rust);margin-bottom:24px;letter-spacing:.05em}
+  .hero h1{font-family:var(--font-serif);font-size:clamp(2.4rem,7vw,4.5rem);font-weight:800;line-height:1.02;letter-spacing:-.035em;margin-bottom:28px;max-width:780px}
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--rust)}
+  .hero .lead{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--ink-soft);max-width:560px;margin-bottom:36px;line-height:1.5}
+  .hero-cta{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .btn-primary{font-family:var(--font-mono);font-weight:600;font-size:15px;color:var(--paper);background:var(--ink);text-decoration:none;padding:14px 28px;border-radius:4px;border:none;cursor:pointer;transition:background .2s}
+  .btn-primary:hover{background:var(--rust)}
+  .btn-text{font-family:var(--font-mono);font-size:14px;color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
+  .btn-text:hover{color:var(--rust);border-color:var(--rust)}
+  
+  /* === DIVIDER === */
+  .div-line{max-width:900px;margin:0 auto;height:1px;background:var(--line)}
+  
+  /* === THE HIRE === */
+  .hire{padding:80px 24px;max-width:900px;margin:0 auto}
+  .hire h2{font-family:var(--font-serif);font-size:clamp(1.6rem,4vw,2.2rem);font-weight:600;margin-bottom:40px;letter-spacing:-.02em;max-width:600px}
+  .hire-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .hire-cell{padding:28px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .hire-cell .step{font-family:var(--font-mono);font-size:12px;color:var(--rust);margin-bottom:12px;letter-spacing:.05em}
+  .hire-cell h3{font-family:var(--font-serif);font-size:1.15rem;font-weight:600;margin-bottom:8px}
+  .hire-cell p{font-size:.95rem;color:var(--ink-soft);line-height:1.55}
+  
+  /* === PRICE === */
+  .price{padding:100px 24px;text-align:center;max-width:900px;margin:0 auto}
+  .price .label{font-family:var(--font-mono);font-size:13px;color:var(--ink-dim);margin-bottom:20px}
+  .price .num{font-family:var(--font-serif);font-size:clamp(4rem,12vw,7rem);font-weight:800;line-height:1;letter-spacing:-.04em}
+  .price .unit{font-family:var(--font-mono);font-size:15px;color:var(--ink-soft);margin-top:12px}
+  .price .note{font-size:1rem;color:var(--ink-soft);margin-top:24px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.5}
+  
+  /* === FAQ === */
+  .faq{padding:60px 24px 80px;max-width:680px;margin:0 auto}
+  .faq h2{font-family:var(--font-serif);font-size:1.6rem;font-weight:600;margin-bottom:24px}
+  .faq details{border-bottom:1px solid var(--line);padding:0}
+  .faq summary{cursor:pointer;font-family:var(--font-serif);font-weight:600;font-size:1.1rem;padding:20px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--font-mono);color:var(--rust);font-size:1.2rem}
+  .faq details[open] summary::after{content:"\2013"}
+  .faq p{padding:0 0 20px;color:var(--ink-soft);font-size:1rem;line-height:1.6}
+  
+  /* === CTA === */
+  .cta{padding:80px 24px;max-width:900px;margin:0 auto}
+  .cta-in{border:2px solid var(--ink);border-radius:0;padding:48px;text-align:center;background:var(--paper-2)}
+  .cta-in h2{font-family:var(--font-serif);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:12px;letter-spacing:-.02em}
+  .cta-in p{color:var(--ink-soft);margin-bottom:32px;font-size:1.05rem}
+  .cta-list{text-align:left;list-style:none;margin:0 auto 32px;max-width:400px;font-family:var(--font-mono);font-size:14px}
+  .cta-list li{padding:10px 0;color:var(--ink-soft);border-bottom:1px solid var(--line)}
+  .cta-list li:last-child{border:none}
+  .cta-list li b{color:var(--rust);font-weight:600;margin-right:8px}
+  
+  /* === FOOTER === */
+  footer{padding:40px 24px;border-top:1px solid var(--line);text-align:center;max-width:900px;margin:0 auto}
+  footer p{font-family:var(--font-mono);font-size:13px;color:var(--ink-dim)}
+  footer a{color:var(--rust);text-decoration:none}
+  
+  /* === MOBILE === */
+  @media(max-width:680px){
+    .hire-grid{grid-template-columns:1fr}
+    .hire-cell{border-right:none}
+    .nav-meta{display:none}
+    .hero{padding:60px 18px 40px}
+    .cta-in{padding:32px 20px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">Owl<b>.</b></div>
+    <div class="nav-meta">$5,000/mo &middot; per client</div>
+    <a class="nav-cta" href="https://beacons.ai/humanarchitect">Book a call</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="label">// MANAGED AI EMPLOYEE</div>
+  <h1>You hire. <em>We build the worker.</em></h1>
+  <p class="lead">We build an AI agent for your business, plug it into your Slack, and run it. You watch the work happen from your phone.</p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="https://beacons.ai/humanarchitect">Book a call</a>
+    <a class="btn-text" href="#how">How it works</a>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<section class="hire" id="how">
+  <h2>What you're hiring.</h2>
+  <div class="hire-grid">
+    <div class="hire-cell">
+      <div class="step">01 / BUILT</div>
+      <h3>A worker, not a tool</h3>
+      <p>We build a custom AI agent for your exact work. Not a template. Not a demo. Something that ships on day one and keeps shipping.</p>
+    </div>
+    <div class="hire-cell">
+      <div class="step">02 / ONBOARDED</div>
+      <h3>Lives in your Slack</h3>
+      <p>Your team talks to it where they already work. No new app. No training. No manual. It's working on day one.</p>
+    </div>
+    <div class="hire-cell">
+      <div class="step">03 / FULFILLED</div>
+      <h3>You watch from your phone</h3>
+      <p>It handles support and daily tasks. Problems close without you. You see it working. You're free to be anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<section class="price">
+  <div class="label">// ONE FLAT PRICE</div>
+  <div class="num">$5,000</div>
+  <div class="unit">per month &middot; per client</div>
+  <p class="note">Covers everything: the build, the Slack setup, the ongoing work. No per-user fees. No hidden costs.</p>
+</section>
+
+<section class="faq">
+  <h2>Questions people ask</h2>
+  <details open>
+    <summary>What is it, really?</summary>
+    <p>It's an AI worker we build for you. It lives in your Slack and does the work you give it — support, daily tasks, whatever you need off your plate. You pay one flat fee. It runs. You watch.</p>
+  </details>
+  <details>
+    <summary>How much does it cost?</summary>
+    <p>$5,000 per client, per month. No per-user fees. No hidden costs. One price covers the build, the Slack setup, and ongoing support.</p>
+  </details>
+  <details>
+    <summary>Do I need to know tech?</summary>
+    <p>No. You don't touch code. We handle all of it. You tell us what work you want done, then watch it happen.</p>
+  </details>
+</section>
+
+<section class="cta">
+  <div class="cta-in">
+    <h2>Let's build your AI employee.</h2>
+    <p>Book a call. Tell us what work you want off your plate. We'll scope it, build it, and get it running.</p>
+    <ul class="cta-list">
+      <li><b>01</b> We scope your first agent</li>
+      <li><b>02</b> You see a live demo — not slides</li>
+      <li><b>03</b> You get a flat $5K/mo price</li>
+    </ul>
+    <a class="btn-primary" href="https://beacons.ai/humanarchitect">Book a call</a>
+  </div>
+</section>
+
+<footer>
+  <p>Owl — a managed AI employee service by <a href="https://beacons.ai/humanarchitect">Human Architect</a></p>
+</footer>
+
+</body>
+</html>
